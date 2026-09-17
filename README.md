@@ -1,22 +1,18 @@
-<div align="center">
+# Quipu Core
 
-### Quipu3 — a memory runtime for agents
+Quipu Core is a local-first persistent memory runtime for AI systems, written in Go with SQLite.
 
-*In development. Not yet published here.*
+The product is in development. This repository currently holds the public project placeholder;
+runtime source and releases will be published only after full Core readiness and maintainer approval.
+Self-hosted Core is the current priority. SaaS work is deferred until Core is ready.
 
-</div>
+Quipu Core succeeds [Quipu](https://github.com/ajadi/quipu) 0.3.x.
+The repository currently retains its existing name; the maintainer will rename it separately.
 
----
+## License
 
-Quipu3 is the successor to [Quipu](https://github.com/ajadi/quipu) (0.3.x,
-now maintenance-only). It re-architects memory-for-agents as a runtime the
-agent's context flows through, instead of a set of tools the agent has to
-remember to call correctly.
+Copyright (c) 2026 ajadi.
 
-**This repository is a name reservation.** Development happens in a private
-repository until the first working vertical slice (Quipu3 milestone M1:
-schema, migrations, CLI, MCP server) is ready. At that point this repo is
-published under the MIT license with the actual source, docs, and release
-history — the same path Quipu 0.3.x followed.
-
-No issues or PRs yet — there is nothing to discuss until code lands.
+The project as a whole is licensed under **AGPL-3.0-only** from this revision.
+See [LICENSE](LICENSE) and [LICENSE-NOTICE.md](LICENSE-NOTICE.md).
+Earlier MIT-licensed revisions retain their original permissions.
