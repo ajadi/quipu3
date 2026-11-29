@@ -48,16 +48,16 @@ Use Quipu for long-running projects, research, engineering decisions, troublesho
 | Platform | Distribution |
 | --- | --- |
 | Windows x64 | [Setup](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/Quipu3-Solo-0.1.0-beta.1-windows-amd64-setup.exe) |
-| Windows x64 portable | [ZIP with optional configurator](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/Quipu3-Solo-0.1.0-beta.1-windows-x64-portable.zip) |
+| Windows x64 portable | [Portable ZIP](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/Quipu3-Solo-0.1.0-beta.1-windows-x64-portable.zip) |
 | Linux x86-64 | [tar.gz](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/Quipu3-Solo-0.1.0-beta.1-linux-amd64.tar.gz) |
 
-- Windows: run Setup, select local or shared mode, choose the data folder and connect Claude Code or Codex. Portable users can use the included configurator or CLI.
+- Windows: run Setup, select local or shared mode, choose the data folder and connect Claude Code or Codex. Portable users can follow the included Windows manual and use the CLI.
 - Linux: extract the complete archive and follow the included installation manual to configure the store and your MCP client.
-- Verify your download against the [SHA-256 checksums](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/SHA256SUMS.txt). [English](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/INSTALL-WINDOWS-EN.md) and [Russian](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/INSTALL-WINDOWS-RU.md) Windows quick-start manuals are available.
+- Verify your download against the [SHA-256 checksums](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/SHA256SUMS.txt). [English](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/INSTALL-WINDOWS-EN.md) and [Russian](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/INSTALL-WINDOWS-RU.md) Windows guides are available, as is the [Linux manual](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/INSTALL-LINUX.md).
 
 ## Beta status
 
-This is a public evaluation release. The initial build reports CLI version `0.0.1.20` and bundles multilingual-e5-small with ONNX Runtime. Semantic matches can be weak; shared search identifies exact, text and meaning results separately. Review the [release notes](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/RELEASE-NOTES.md), including the known interrupted-snapshot issue and unfinished qualification tests. Keep a known-good backup.
+This is a public evaluation release. The package reports CLI version `0.1.0-beta.1` and bundles GTE multilingual-base INT8 with ONNX Runtime. It is qualified for fresh installations only: use a new data directory. Existing E5 stores must not be upgraded in place until migration acceptance is complete. The interrupted shared-snapshot fix passed repeated tests on Windows and Linux. See the [release notes](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/RELEASE-NOTES.md) for measured performance and limitations. Keep a known-good backup.
 
 We welcome real use cases, feedback and reproducible bugs: [GitHub Issues](https://github.com/ajadi/quipu3/issues). Please include the CLI version, operating system, mode, steps, expected and observed result. Redact private memories and credentials.
 
