@@ -4,6 +4,8 @@
 
 **Long-term memory for AI agents, owned by you.**
 
+**Current release: [0.1.0-beta.1](https://github.com/ajadi/quipu3/releases/tag/v0.1.0-beta.1)** · Public beta
+
 [![Public beta](https://img.shields.io/badge/status-public%20beta-orange)](https://github.com/ajadi/quipu3/releases/tag/v0.1.0-beta.1)
 [![Release](https://img.shields.io/badge/release-0.1.0--beta.1-blue)](https://github.com/ajadi/quipu3/releases)
 [![License: AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-blue)](LICENSE)
