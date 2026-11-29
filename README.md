@@ -5,7 +5,7 @@
 **Long-term memory for AI agents, owned by you.**
 
 [![Public beta](https://img.shields.io/badge/status-public%20beta-orange)](https://github.com/ajadi/quipu3/releases/tag/v0.1.0-beta.1)
-[![Release](https://img.shields.io/github/v/release/ajadi/quipu3?include_prereleases=true&sort=semver)](https://github.com/ajadi/quipu3/releases)
+[![Release](https://img.shields.io/badge/release-0.1.0--beta.1-blue)](https://github.com/ajadi/quipu3/releases)
 [![License: AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-blue)](LICENSE)
 
 AI agents lose their working context when a session ends. A new agent may know nothing about decisions made yesterday, why an approach failed, or which instructions are still valid. Simply storing chat history or finding similar text does not solve the problem of knowing what to trust.
