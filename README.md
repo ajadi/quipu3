@@ -47,9 +47,9 @@ Use Quipu for long-running projects, research, engineering decisions, troublesho
 
 | Platform | Distribution |
 | --- | --- |
-| Windows x64 | [Setup](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/Quipu3-0.1.0-beta.1-windows-amd64-setup.exe) |
-| Windows x64 portable | [ZIP with optional configurator](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/Quipu-Solo-0.1.0-beta.1-windows-x64-portable.zip) |
-| Linux x86-64 | [tar.gz](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/Quipu-Solo-0.1.0-beta.1-linux-amd64.tar.gz) |
+| Windows x64 | [Setup](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/Quipu3-Solo-0.1.0-beta.1-windows-amd64-setup.exe) |
+| Windows x64 portable | [ZIP with optional configurator](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/Quipu3-Solo-0.1.0-beta.1-windows-x64-portable.zip) |
+| Linux x86-64 | [tar.gz](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/Quipu3-Solo-0.1.0-beta.1-linux-amd64.tar.gz) |
 
 - Windows: run Setup, select local or shared mode, choose the data folder and connect Claude Code or Codex. Portable users can use the included configurator or CLI.
 - Linux: extract the complete archive and follow the included installation manual to configure the store and your MCP client.
