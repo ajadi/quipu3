@@ -1,93 +1,66 @@
-<p align="center"><img src="assets/quipu3-horizontal.png" alt="Quipu3 logo" width="680"></p>
+<p align="center"><img src="assets/quipu3-horizontal.png" width="680" alt="Quipu3"></p>
 
 # Quipu3 Solo
 
-[![Status: Public Beta](https://img.shields.io/badge/status-Public%20Beta-orange)](https://github.com/ajadi/quipu3/releases) [![Version](https://img.shields.io/github/v/release/ajadi/quipu3?include_prereleases&label=version)](https://github.com/ajadi/quipu3/releases)
+**Long-term memory for AI agents, owned by you.**
 
-**Persistent, self-hosted memory for AI assistants.** Keep project decisions, requirements, preferences and useful findings available between independent sessions, even when you change tools or computers.
+[![Public beta](https://img.shields.io/badge/status-public%20beta-orange)](https://github.com/ajadi/quipu3/releases/tag/v0.1.0-beta.1)
+[![Release](https://img.shields.io/github/v/release/ajadi/quipu3?include_prereleases=true&sort=semver)](https://github.com/ajadi/quipu3/releases)
+[![License: AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-blue)](LICENSE)
 
-Quipu3 is a memory service, not a chatbot or an LLM. It gives MCP-capable clients explicit tools to record and retrieve knowledge. The supported clients in this beta are Claude Code and Codex.
+AI agents lose their working context when a session ends. A new agent may know nothing about decisions made yesterday, why an approach failed, or which instructions are still valid. Simply storing chat history or finding similar text does not solve the problem of knowing what to trust.
 
-## What it does
+Quipu gives agents a persistent, structured memory they can read, write and review through MCP. The same knowledge can be reused across sessions, assistants and computers without depending on a particular model provider.
 
-- Stores knowledge in a local SQLite database under your control. Nothing is saved merely because it appeared in a conversation; the assistant must call a memory tool.
-- Finds notes by words, exact IDs and meaning using the bundled multilingual-e5-small embedding model. Semantic inference runs locally; it does not need a paid embedding API.
-- Keeps source and attribution information, supports explicit corrections, and lets an assistant retrieve the current version of a remembered fact.
-- Supports two modes: one computer via MCP stdio, or multiple enrolled devices using a single self-hosted HTTPS MCP service. Each device grant can be revoked separately.
-- Provides local settings, backup and integrity-check procedures. The Windows distribution includes a setup wizard; the portable ZIP also includes the optional standalone configurator.
+## What makes Quipu different
 
-## Download
+- **Structured memory.** Preserve decisions, observations, requirements, constraints, outcomes and their sources as individually addressable records, rather than an accumulating transcript.
+- **Knowledge with evidence.** Distinguish a reported observation, a user statement, an agent hypothesis and a verified result. Review and accept derived knowledge without confusing a proposal with an established fact.
+- **Memory that changes.** Correct records while retaining their history; mark time-sensitive information for rechecking; expire or retract outdated reports. A derived conclusion can become stale when its supporting evidence changes.
+- **Meaning and context.** Local multilingual semantic search works alongside exact identifiers and word search. Local-mode tools also expose bounded context packets, relationships between records and applicability conditions.
+- **Human control.** Review contradictions, confirm or withdraw information, and preview withdrawal of an agent's session memories. Preserve later work that depends on those memories.
+- **Your data, your infrastructure.** A local SQLite store, bundled embedding model and self-hosted MCP access. No separate cloud embedding service or subscription is needed.
 
-Get **0.1.0-beta.1 (Public Beta)** from [GitHub Releases](https://github.com/ajadi/quipu3/releases/tag/v0.1.0-beta.1). The initial E5 binaries report CLI version `0.0.1.20` (build #20), source commit `c093a0a86b41a48d7357a8e080f6ac451b240c0f`. Choose one package for your platform:
+## One memory, multiple agents
 
-| System | File |
+| Local mode | Shared mode |
 | --- | --- |
-| Windows x64 | `Quipu3-windows-amd64-setup.exe` (recommended) |
-| Windows x64, no installer | `Quipu-Solo-windows-x64-portable.zip` |
-| Linux x86-64 (glibc 2.34+; GNU C++ runtime) | `Quipu-Solo-linux-amd64.tar.gz` |
+| Claude Code and Codex on one computer use the same database through MCP stdio. No listener or device key required. | A host keeps the authoritative database. Enrolled devices connect through HTTPS MCP with individually revocable access grants. |
+| Full local Solo memory operations, including owner review, derived knowledge and session withdrawal. | Devices report and retrieve shared notes with source, version, timestamps and confirmation status. The owner controls confirmation, expiry and retraction. |
 
-Compare the SHA-256 of your download with `SHA256SUMS.txt` on the release page. A normal binary installation needs neither Go nor a compiler, and no separate .NET installation. Keep the whole extracted package together, including its hidden `.local` directory; the bundled model and runtime must remain together with the program. Use a local filesystem for data, not a network-mounted directory.
+Shared mode uses a narrower tool and permission profile than local mode. Both modes use explicit memory operations: Quipu does not silently record conversations or inject updates into an agent's active context. Agents retrieve changes on their next memory call.
 
-## Semantic search
+## A typical workflow
 
-This version includes the **multilingual-e5-small** ONNX O4 model with ONNX Runtime 1.20.1 (MIT). It runs locally. The exact upstream revision is `ccc66d3bcd826f577e26b9a4072cc5fe3a7ad6a3` and the artifact checksums are pinned in the corresponding source manifest. Search first matches words and exact identifiers, then fills available result slots using similarity in meaning. Similarity is not a guarantee of relevance or correctness; assess the returned text and its attribution. On a frozen 100-query English/Russian model diagnostic, this model returned the expected result first in 63 cases and within the top three in 80 cases (MRR 0.7349). These are isolated diagnostic results rather than guaranteed end-to-end search quality.
+1. Ask Claude Code to remember a decision: “API timestamps must be UTC, and this was agreed in the design review.”
+2. Close that session. Start Codex on the same shared memory, or in a new local session.
+3. Ask: “Which timezone is used in our API, and why?” Retrieve the record and its source, even if the question uses different wording.
+4. If the decision changes, record a correction. The next search sees the current version; provenance and earlier versions are retained.
 
-## Quick start
+Use Quipu for long-running projects, research, engineering decisions, troubleshooting findings and handoffs between agents. Search results are evidence to examine, not a guarantee of correctness.
 
-### Windows
+## Get Quipu
 
-1. Run Setup as the Windows user who will use Quipu. Select **This computer only** and choose Claude Code, Codex or both. Select separate, private program and data directories.
-2. Finish installation. Reopen the clients, confirm `quipu3` appears in the MCP list, and start a new session. If you are using the ZIP, follow the included Windows installation guide; the separate `quipu-solo-configurator.exe` is optional.
+**[Download the public beta](https://github.com/ajadi/quipu3/releases/tag/v0.1.0-beta.1)**
 
-### Linux
+| Platform | Distribution |
+| --- | --- |
+| Windows x64 | [Setup](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/Quipu3-windows-amd64-setup.exe) |
+| Windows x64 portable | [ZIP with optional configurator](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/Quipu-Solo-windows-x64-portable.zip) |
+| Linux x86-64 | [tar.gz](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/Quipu-Solo-linux-amd64.tar.gz) |
 
-Extract the archive, then run these commands from the extracted `Quipu-Solo-linux-amd64` directory:
+- Windows: run Setup, select local or shared mode, choose the data folder and connect Claude Code or Codex. Portable users can use the included configurator or CLI.
+- Linux: extract the complete archive and follow the included installation manual to configure the store and your MCP client.
+- Verify your download against the [SHA-256 checksums](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/SHA256SUMS.txt). [English](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/INSTALL-WINDOWS-EN.md) and [Russian](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/INSTALL-WINDOWS-RU.md) Windows quick-start manuals are available.
 
-```sh
-DATA="$HOME/.local/share/quipu-solo"
-./quipu3 settings apply --data-dir "$DATA" --mode local
-./quipu3 settings check --data-dir "$DATA"
-```
+## Beta status
 
-Use the project path printed by `settings check` (usually `$DATA/owner/project`):
+This is a public evaluation release. The initial build reports CLI version `0.0.1.20` and bundles multilingual-e5-small with ONNX Runtime. Semantic matches can be weak; shared search identifies exact, text and meaning results separately. Review the [release notes](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/RELEASE-NOTES.md), including the known interrupted-snapshot issue and unfinished qualification tests. Keep a known-good backup.
 
-```sh
-PROJECT="$DATA/owner/project"
-./quipu3 connect config --client claude --project "$PROJECT"
-./quipu3 connect config --client codex --project "$PROJECT"
-./quipu3 solo-instructions --project "$PROJECT"
-```
-
-Merge the relevant generated configuration into your client's existing MCP configuration and add the generated Solo instructions. The included Linux `INSTALL.md` gives the complete steps. Linux automatic app registration is not supported by the current package.
-
-### Try it
-
-In one fresh assistant session, ask:
-
-> Use Quipu to remember this project decision: the API uses UTC timestamps. Record the source as this decision.
-
-Check its successful Quipu write receipt, close the session, and open a fresh session in the same or another configured client. Ask:
-
-> Search Quipu for our timestamp decision and show its source.
-
-Then try a paraphrase, such as "Which time zone do our API times use?" Search is ranked, not a guarantee of relevance or truth; check the returned record rather than accepting the first result automatically.
-
-### Share memory between computers
-
-On the computer that holds your database, select **Share memory across my computers**, configure the reachable address and port, and keep the host running. Enroll each chosen device/client, transfer its private access file to that device, import it and register the client. Read the platform manual for exact steps and revocation. The host must be reachable over an existing permitted network route; do not publish enrollment files, credentials or private databases.
-
-## Beta notes
-
-**Known issue: interrupted shared snapshots.** An interrupted shared snapshot may leave a snapshot copy without its required manifest. This behavior also exists in the previous release. An incomplete snapshot must not be trusted, even if a file appears valid. Do not rely on an incomplete snapshot for recovery; retain a known-good cold backup and follow the documented integrity and restore procedures.
-
-**Qualification status:** the shared-note D2 black-box checks passed 13/13. The Windows full packaged suite did not complete (30-minute test timeout). Linux packaged interruption tests produced mixed pass/fail outcomes; the full suite is not a clean pass. This release is a public prerelease for evaluation, not a production qualification claim.
-
-This is an early release. Back up the data directory before upgrades and use the upgrade procedure in the release's manuals. Search may be incomplete or return weak meaning matches, and newly written entries may need time to be indexed. There is no automatic transcript capture or push of memory changes into an ongoing assistant session. A remote AI provider may still receive the excerpts your assistant reads, according to that client's own settings.
-
-Please report reproducible bugs or feedback through [GitHub Issues](https://github.com/ajadi/quipu3/issues). Include your Quipu version (`quipu3 --version`), OS, deployment mode, steps, expected and observed behavior, and a redacted error or receipt. Never include access tokens, private memory contents or personal data.
+We welcome real use cases, feedback and reproducible bugs: [GitHub Issues](https://github.com/ajadi/quipu3/issues). Please include the CLI version, operating system, mode, steps, expected and observed result. Redact private memories and credentials.
 
 ## Source and license
 
-Quipu Core and the separately distributed Solo Windows configurator are licensed **AGPL-3.0-only**. The release page includes the corresponding-source snapshots, build instructions, checksum list and third-party license notices. See also [Build from source](BUILD-FROM-SOURCE.md). The source archive is the supported public release snapshot, not private development history. Distributed third-party components and model weights retain their own licenses.
+Quipu Core and the standalone Windows configurator are licensed under AGPL-3.0-only. The release provides the corresponding source, third-party notices and [build instructions](BUILD-FROM-SOURCE.md).
 
 Copyright (c) 2026 David Sandler.
