@@ -1,0 +1,23 @@
+* text=auto
+*.go text eol=lf
+*.c text eol=lf
+*.h text eol=lf
+*.mod text eol=lf
+*.sum text eol=lf
+*.sql text eol=lf
+*.sh text eol=lf
+*.map text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.mjs text eol=lf
+internal/store/testdata/historical-composition/generator.go.txt text eol=lf
+*.yml text eol=lf
+*.ps1 text eol=lf
+*.png binary
+.githooks/* text eol=lf
+.githooks/review-gate-baseline text eol=lf
+
+# Preserve the byte-hashed historical client configuration.
+
+docs/validation/solo-client-preparation/codex-client-config.toml text eol=lf
+installer/payload/LICENSES/gte-multilingual-base-LICENSE.txt -text

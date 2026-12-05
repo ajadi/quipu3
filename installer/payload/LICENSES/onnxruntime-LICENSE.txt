@@ -1,0 +1,36 @@
+ONNX Runtime 1.20.1 (onnxruntime.dll / libonnxruntime.so.1.20.1)
+https://github.com/microsoft/onnxruntime/releases/tag/v1.20.1
+Included unmodified, as pinned by embed-artifacts.manifest.json.
+
+MIT License
+
+Copyright (c) Microsoft Corporation
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Quipu note: the ONNX Runtime release archive also contains
+ThirdPartyNotices.txt for components built into the library. It is included
+unmodified as LICENSES/onnxruntime-ThirdPartyNotices.txt. The packaging tool
+copies it only out of a pinned official source: the release archive pinned in
+embed-artifacts.manifest.json (size and SHA-256), or the official
+Microsoft.ML.OnnxRuntime 1.20.1 NuGet package (size and SHA-256), accepted
+only when its native library for this platform is byte-identical to the
+library shipped here and its ThirdPartyNotices.txt matches a pinned SHA-256.
+The tool does not build a package with the bundled runtime without it. The
+notice is stated for this library only, not for other ONNX Runtime variants.

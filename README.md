@@ -93,7 +93,7 @@ The checks covered connection and retrieval, multi-fact writes, fresh-session re
 
 | Version | Status | Release | Source |
 | --- | --- | --- | --- |
-| 0.1.0-beta.22 | Public beta, fresh installations | [Downloads and release notes](https://github.com/ajadi/quipu3/releases/tag/v0.1.0-beta.22) | [Corresponding Source](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.22/Quipu3-Solo-0.1.0-beta.22-corresponding-source.tar.gz) |
+| 0.1.0-beta.22 | Public beta, fresh installations | [Downloads and release notes](https://github.com/ajadi/quipu3/releases/tag/v0.1.0-beta.22) | [Corresponding Source](https://github.com/ajadi/quipu3/tree/v0.1.0-beta.22-source) |
 | 0.1.0-beta.1 | First public beta, retained | [Downloads and release notes](https://github.com/ajadi/quipu3/releases/tag/v0.1.0-beta.1) | [Corresponding Source](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/Quipu3-Solo-0.1.0-beta.1-corresponding-source.tar.gz) |
 
 [Windows Setup](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.22/Quipu3-Solo-0.1.0-beta.22-windows-amd64-setup.exe) · [Windows portable ZIP](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.22/Quipu3-Solo-0.1.0-beta.22-windows-x64-portable.zip) · [Linux tar.gz](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.22/Quipu3-Solo-0.1.0-beta.22-linux-amd64.tar.gz) · [Build instructions](BUILD-FROM-SOURCE.md)
@@ -113,6 +113,6 @@ Trying Quipu with a real project? We'd love to hear which AI tools you use, what
 - [Report a reproducible issue](https://github.com/ajadi/quipu3/issues) — include CLI version, OS, mode, steps and expected/observed results; redact memories and credentials.
 - [Follow development on X](https://x.com/QuipuMCP) — releases, demos and progress.
 
-Quipu Core and the standalone Windows configurator are licensed under AGPL-3.0-only. The release provides the corresponding source and third-party notices.
+Quipu Core and the standalone Windows configurator are licensed under AGPL-3.0-only. The complete corresponding source is tracked in this public repository; release-specific source links and third-party notices are provided above.
 
 Copyright (c) 2026 David Sandler.

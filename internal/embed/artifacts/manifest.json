@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "artifacts": [
+    {
+      "name": "onnxruntime-win-x64-1.20.1",
+      "platforms": ["windows/amd64"],
+      "url": "https://github.com/microsoft/onnxruntime/releases/download/v1.20.1/onnxruntime-win-x64-1.20.1.zip",
+      "size": 65585496,
+      "sha256": "78d447051e48bd2e1e778bba378bec4ece11191c9e538cf7b2c4a4565e8f5581",
+      "license": "MIT",
+      "archive": {
+        "format": "zip",
+        "files": [
+          {
+            "path": "onnxruntime-win-x64-1.20.1/lib/onnxruntime.dll",
+            "destination": ".local/ort/onnxruntime-win-x64-1.20.1/lib/onnxruntime.dll",
+            "size": 11569696,
+            "sha256": "4cb41e89b8bf30578e1dd95e9c40292d61974a4bfcd666409302c4f0c5aa8ce0"
+          }
+        ]
+      }
+    },
+    {
+      "name": "onnxruntime-linux-x64-1.20.1",
+      "platforms": ["linux/amd64"],
+      "url": "https://github.com/microsoft/onnxruntime/releases/download/v1.20.1/onnxruntime-linux-x64-1.20.1.tgz",
+      "size": 6191581,
+      "sha256": "67db4dc1561f1e3fd42e619575c82c601ef89849afc7ea85a003abbac1a1a105",
+      "license": "MIT",
+      "archive": {
+        "format": "tar.gz",
+        "files": [
+          {
+            "path": "onnxruntime-linux-x64-1.20.1/lib/libonnxruntime.so.1.20.1",
+            "destination": ".local/ort/onnxruntime-linux-x64-1.20.1/lib/libonnxruntime.so.1.20.1",
+            "size": 16559416,
+            "sha256": "a5faaf78a37590d3fe640f887620e74f6022d34550172b91ad2131bf0ad77d64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "onnxruntime-linux-arm64-1.20.1",
+      "platforms": ["linux/arm64"],
+      "url": "https://github.com/microsoft/onnxruntime/releases/download/v1.20.1/onnxruntime-linux-aarch64-1.20.1.tgz",
+      "size": 5366376,
+      "sha256": "ae4fedbdc8c18d688c01306b4b50c63de3445cdf2dbd720e01a2fa3810b8106a",
+      "license": "MIT",
+      "archive": {
+        "format": "tar.gz",
+        "files": [
+          {
+            "path": "onnxruntime-linux-aarch64-1.20.1/lib/libonnxruntime.so.1.20.1",
+            "destination": ".local/ort/onnxruntime-linux-aarch64-1.20.1/lib/libonnxruntime.so.1.20.1",
+            "size": 13648152,
+            "sha256": "f8407a59e7e4c4dddf3b6e01198a24444aa66ac4ad93b4b4284b6e98d1f938b1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "onnxruntime-osx-arm64-1.20.1",
+      "platforms": ["darwin/arm64"],
+      "url": "https://github.com/microsoft/onnxruntime/releases/download/v1.20.1/onnxruntime-osx-arm64-1.20.1.tgz",
+      "size": 7878242,
+      "sha256": "b678fc3c2354c771fea4fba420edeccfba205140088334df801e7fc40e83a57a",
+      "license": "MIT",
+      "archive": {
+        "format": "tar.gz",
+        "files": [
+          {
+            "path": "onnxruntime-osx-arm64-1.20.1/lib/libonnxruntime.1.20.1.dylib",
+            "destination": ".local/ort/onnxruntime-osx-arm64-1.20.1/lib/libonnxruntime.1.20.1.dylib",
+            "size": 25477864,
+            "sha256": "530cdb5a0de774677d369a83ec8912b0242e9769acd12d34b61412ee6ae368ae"
+          }
+        ]
+      }
+    },
+    {
+      "name": "all-minilm-l6-v2-onnx",
+      "platforms": ["windows/amd64", "linux/amd64", "linux/arm64", "darwin/arm64"],
+      "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/onnx/model.onnx",
+      "size": 90405214,
+      "sha256": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452",
+      "license": "Apache-2.0",
+      "destination": ".local/models/all-MiniLM-L6-v2/model.onnx"
+    },
+    {
+      "name": "all-minilm-l6-v2-tokenizer-json",
+      "platforms": ["windows/amd64", "linux/amd64", "linux/arm64", "darwin/arm64"],
+      "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/tokenizer.json",
+      "size": 466247,
+      "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037",
+      "license": "Apache-2.0",
+      "destination": ".local/models/all-MiniLM-L6-v2/tokenizer.json"
+    },
+    {
+      "name": "all-minilm-l6-v2-vocab",
+      "platforms": ["windows/amd64", "linux/amd64", "linux/arm64", "darwin/arm64"],
+      "url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/vocab.txt",
+      "size": 231508,
+      "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+      "license": "Apache-2.0",
+      "destination": ".local/models/all-MiniLM-L6-v2/vocab.txt"
+    },
+    {
+      "name": "multilingual-e5-small-onnx-o4",
+      "platforms": ["windows/amd64", "linux/amd64"],
+      "url": "https://huggingface.co/intfloat/multilingual-e5-small/resolve/ccc66d3bcd826f577e26b9a4072cc5fe3a7ad6a3/onnx/model_O4.onnx",
+      "size": 235052531,
+      "sha256": "4654c156f3e4171abc9c716cdb771bf9116455d15ac1aab364aeeede0e3205b0",
+      "license": "MIT",
+      "destination": ".local/models/multilingual-e5-small/onnx/model_O4.onnx"
+    },
+    {
+      "name": "multilingual-e5-small-tokenizer-json",
+      "platforms": ["windows/amd64", "linux/amd64"],
+      "url": "https://huggingface.co/intfloat/multilingual-e5-small/resolve/ccc66d3bcd826f577e26b9a4072cc5fe3a7ad6a3/tokenizer.json",
+      "size": 17082730,
+      "sha256": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+      "license": "MIT",
+      "destination": ".local/models/multilingual-e5-small/onnx/tokenizer.json"
+    },
+    {
+      "name": "gte-multilingual-base-tokenizer-json",
+      "platforms": ["windows/amd64", "linux/amd64"],
+      "url": "https://huggingface.co/Alibaba-NLP/gte-multilingual-base/resolve/6dde5e2ebcac02a5459a3cf310346901fa1dc8ff/tokenizer.json",
+      "size": 17082756,
+      "sha256": "f59925fcb90c92b894cb93e51bb9b4a6105c5c249fe54ce1c704420ac39b81af",
+      "license": "Apache-2.0",
+      "destination": ".local/models/gte-multilingual-base/tokenizer.json"
+    },
+    {
+      "name": "gte-multilingual-base-onnx-int8",
+      "platforms": ["windows/amd64", "linux/amd64"],
+      "url": "https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/gte-int8.onnx",
+      "size": 306658426,
+      "sha256": "b57b3ecba9e481630776bcf00e93ef05c4df4c9967f2e2cced9f1c37d357847b",
+      "license": "Apache-2.0",
+      "destination": ".local/models/gte-multilingual-base/onnx/model_int8.onnx"
+    }
+  ]
+}

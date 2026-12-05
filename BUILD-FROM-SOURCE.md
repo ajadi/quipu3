@@ -1,15 +1,24 @@
-# Build Quipu3 Solo from the release source
+# Build Quipu3 Solo from source
 
-Download the [0.1.0-beta.22 Corresponding Source](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.22/Quipu3-Solo-0.1.0-beta.22-corresponding-source.tar.gz)
-and its [SHA256SUMS.txt](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.22/SHA256SUMS.txt). The Windows and Linux binaries identify source commit
-~~~text
-a82f76d9aee537fd932554d3679cedcf6dca3409
+The complete source is tracked in the public repository. Clone it and use the
+[exact source snapshot for 0.1.0-beta.22](https://github.com/ajadi/quipu3/tree/v0.1.0-beta.22-source):
+
+~~~sh
+git clone https://github.com/ajadi/quipu3.git
+cd quipu3
+git checkout v0.1.0-beta.22-source
 ~~~
 
-The source tree is dbef6e7d0944eb7e285ccd38753ef57066a3d23d. The public tag identifies the storefront for the
-[same release](https://github.com/ajadi/quipu3/releases/tag/v0.1.0-beta.22). The source archive carries its Git archive commit
-stamp and contains the build inputs, migrations, installer, worker recipes,
-manuals and notices. The build manifests identify each packaged artifact.
+Published Windows and Linux binaries retain their original build identity:
+source commit a82f76d9aee537fd932554d3679cedcf6dca3409, original source tree
+dbef6e7d0944eb7e285ccd38753ef57066a3d23d. The public source tag refers to the
+published matching source files, preserved byte-for-byte. The original release
+tag identifies the historic storefront; use the source tag above for building.
+A new local build reports its own public checkout commit and may not be
+byte-identical to the original binary. The build manifests and
+[SHA256SUMS.txt](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.22/SHA256SUMS.txt)
+identify the original distributed packages.
+
 [Build instructions for the first public beta](https://github.com/ajadi/quipu3/releases/tag/v0.1.0-beta.1)
 
 ## Prerequisites
@@ -27,20 +36,16 @@ manuals and notices. The build manifests identify each packaged artifact.
 
 ## Windows x64
 
-Extract the source archive. Place the official Go 1.27.1 Windows distribution
+From the checked-out source tree, place the official Go 1.27.1 Windows distribution
 in .local/toolchains/go and the verified w64devkit distribution in
 .local/toolchains/w64devkit. Put those bin directories first on PATH for
 this shell and direct GOPATH to the checkout's .local/gopath. The Windows
 integrity-worker recipe uses these checkout-relative directories. From the
-source root, initialize a clean local Git checkout.
+source root, use the clean Git checkout created above.
 The locally rebuilt executable will report the commit of that checkout.
 
 ~~~powershell
-git init -b rebuild
-git config --local core.autocrlf false
 Add-Content -LiteralPath '.git/info/exclude' -Value '.local/'
-git add .
-git -c user.name='Local source rebuild' -c user.email='local@example.invalid' commit -m 'Release source snapshot'
 go mod download
 go -C server mod download
 .\scripts\fetch-embed-artifacts.ps1 -Platform windows/amd64
@@ -55,15 +60,18 @@ disposable user-private fixture and loopback connections.
 
 ## Linux x86-64
 
-Verify the released source archive and extract it. From its root, download the
-pinned Go modules and fetch the native model artifacts. Set SOURCE_ARCHIVE to
-the original verified archive, ORT to the official runtime input, and OUT to a
-new output path.
+From the checked-out source tree, download the pinned Go modules and fetch the
+native model artifacts. The Linux packaging recipe consumes a local Git archive
+of the exact source checkout (not a release download). Set ORT to the official
+runtime input and OUT to a new output path. Keep the temporary archive outside
+the checkout.
 
 ~~~sh
 go mod download
 go -C server mod download
 bash scripts/fetch-embed-artifacts.sh
+SOURCE_ARCHIVE="$(mktemp --suffix=.tar.gz)"
+git archive --format=tar.gz --prefix=quipu-solo-src/ HEAD > "$SOURCE_ARCHIVE"
 bash scripts/package-solo-linux.sh --version 0.1.0-beta.22 --source "$SOURCE_ARCHIVE" --ort-archive "$ORT" --semantic-root "$PWD" --out "$OUT"
 ~~~
 
