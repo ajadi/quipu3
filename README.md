@@ -1,68 +1,94 @@
-<p align="center"><img src="assets/quipu3-horizontal.png" width="680" alt="Quipu3"></p>
+<p align="center"><img src="assets/quipu3-horizontal.png" width="420" alt="Quipu3"></p>
 
-# Quipu3 Solo
+<h1 align="center">Quipu3 Solo</h1>
 
-**Long-term memory for AI agents, owned by you.**
+<p align="center"><strong>Start a new AI session without starting over.</strong><br>
+Self-hosted, structured memory shared by your AI tools.</p>
 
-**Current release: [0.1.0-beta.1](https://github.com/ajadi/quipu3/releases/tag/v0.1.0-beta.1)** · Public beta
+<p align="center">
+<a href="https://github.com/ajadi/quipu3/releases/tag/v0.1.0-beta.1"><img alt="Public beta 0.1.0-beta.1" src="https://img.shields.io/badge/public%20beta-0.1.0--beta.1-blue"></a>
+<a href="LICENSE"><img alt="AGPL-3.0-only" src="https://img.shields.io/badge/license-AGPL--3.0--only-blue"></a>
+<a href="https://x.com/QuipuMCP"><img alt="Follow Quipu on X" src="https://img.shields.io/badge/follow-%40QuipuMCP-black"></a>
+</p>
 
-[![Public beta](https://img.shields.io/badge/status-public%20beta-orange)](https://github.com/ajadi/quipu3/releases/tag/v0.1.0-beta.1)
-[![Release](https://img.shields.io/badge/release-0.1.0--beta.1-blue)](https://github.com/ajadi/quipu3/releases)
-[![License: AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-blue)](LICENSE)
+<p align="center">
+<a href="https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/Quipu3-Solo-0.1.0-beta.1-windows-amd64-setup.exe"><img alt="Download Windows Installer" src="https://img.shields.io/badge/Windows-Download%20installer-0078D4?style=for-the-badge"></a>
+<a href="https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/Quipu3-Solo-0.1.0-beta.1-linux-amd64.tar.gz"><img alt="Download Linux archive" src="https://img.shields.io/badge/Linux-Download%20archive-333333?style=for-the-badge"></a>
+</p>
 
-AI agents lose their working context when a session ends. A new agent may know nothing about decisions made yesterday, why an approach failed, or which instructions are still valid. Simply storing chat history or finding similar text does not solve the problem of knowing what to trust.
+<p align="center"><a href="https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/Quipu3-Solo-0.1.0-beta.1-windows-x64-portable.zip">Windows portable ZIP</a> · <a href="https://github.com/ajadi/quipu3/releases/tag/v0.1.0-beta.1">Release notes &amp; all downloads</a> · <a href="#quick-start">Quick start</a></p>
 
-Quipu gives agents a persistent, structured memory they can read, write and review through MCP. The same knowledge can be reused across sessions, assistants and computers without depending on a particular model provider.
+> **Public beta — fresh installations only.** Use a new data directory; do not upgrade an existing E5 store in place. [Read the release limitations](https://github.com/ajadi/quipu3/releases/tag/v0.1.0-beta.1).
 
-## What makes Quipu different
+## See what persistent memory looks like
 
-- **Structured memory.** Preserve decisions, observations, requirements, constraints, outcomes and their sources as individually addressable records, rather than an accumulating transcript.
-- **Knowledge with evidence.** Distinguish a reported observation, a user statement, an agent hypothesis and a verified result. Review and accept derived knowledge without confusing a proposal with an established fact.
-- **Memory that changes.** Correct records while retaining their history; mark time-sensitive information for rechecking; expire or retract outdated reports. A derived conclusion can become stale when its supporting evidence changes.
-- **Meaning and context.** Local multilingual semantic search works alongside exact identifiers and word search. Local-mode tools also expose bounded context packets, relationships between records and applicability conditions.
-- **Human control.** Review contradictions, confirm or withdraw information, and preview withdrawal of an agent's session memories. Preserve later work that depends on those memories.
-- **Your data, your infrastructure.** A local SQLite store, bundled embedding model and self-hosted MCP access. No separate cloud embedding service or subscription is needed.
+An example of the same project moving between two AI tools:
+
+| Session 1 — Claude Code | Shared memory | Session 2 — Codex |
+| --- | --- | --- |
+| Remember: API timestamps must be UTC, as agreed in the design review. | Decision + source + version | What timezone does our API use, and why? |
+| Close the session. | The record stays available. | Retrieve the decision and its source. |
+
+If the decision changes, record a correction. Future memory calls can retrieve the current version, while earlier versions and provenance are retained. This is an illustrative workflow, not a benchmark result.
+
+## Quick start
+
+**Windows**
+1. [Download Setup](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/Quipu3-Solo-0.1.0-beta.1-windows-amd64-setup.exe).
+2. Choose local or shared mode and a new data folder.
+3. Connect Claude Code or Codex using the included instructions.
+
+**Linux**
+1. [Download the tar.gz archive](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/Quipu3-Solo-0.1.0-beta.1-linux-amd64.tar.gz).
+2. Extract the complete archive.
+3. Follow the [Linux installation manual](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/INSTALL-LINUX.md) to configure the store and connect your MCP client.
+
+[Windows guide](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/INSTALL-WINDOWS-EN.md) · [Additional Windows guide](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/INSTALL-WINDOWS-RU.md) · [SHA-256 checksums](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/SHA256SUMS.txt)
+
+## Why Quipu?
+
+AI agents lose their working context when a session ends. A new agent may know nothing about decisions made yesterday, why an approach failed, or which instructions are still valid.
+
+Quipu gives agents persistent, structured memory they can read, write and review through MCP. The same knowledge can be reused across sessions, assistants and computers without depending on a particular model provider.
+
+- **Remember decisions, not just chats.** Store individually addressable decisions, observations, requirements and outcomes with their sources.
+- **Know what to trust.** Distinguish reported observations, user statements, agent hypotheses and verified results; review and accept derived knowledge.
+- **Handle changing facts.** Correct records, retain history, mark time-sensitive information for rechecking and expire outdated reports. Dependent conclusions can become stale when supporting evidence changes.
+- **Find meaning, not just matching words.** Multilingual semantic search alongside exact identifiers and word search. Local-mode tools expose bounded context packets and record relationships.
+- **Stay in control.** Review contradictions, confirm or withdraw information, and preview withdrawal of an agent's session memories while preserving later dependent work.
+- **Own your data.** Local SQLite, a bundled embedding model and self-hosted MCP access. No separate cloud embedding service or subscription is required.
 
 ## One memory, multiple agents
 
-| Local mode | Shared mode |
+| | Local mode | Shared mode |
+| --- | --- | --- |
+| Where memory lives | On your computer | On your own host |
+| Connection | MCP stdio | HTTPS MCP |
+| Clients | Claude Code and Codex on one computer | Enrolled devices with individually revocable access grants |
+| Capabilities | Full local memory operations, owner review, derived knowledge and session withdrawal | Narrower shared profile for reporting and retrieving notes, sources, versions, timestamps and confirmation status |
+
+Shared mode lets the owner control confirmation, expiry and retraction. Both modes use explicit memory operations: Quipu does not silently record conversations or inject updates into an agent's active context. Search results are evidence to examine, not a guarantee of correctness.
+
+## Downloads and documentation
+
+| Platform | Download |
 | --- | --- |
-| Claude Code and Codex on one computer use the same database through MCP stdio. No listener or device key required. | A host keeps the authoritative database. Enrolled devices connect through HTTPS MCP with individually revocable access grants. |
-| Full local Solo memory operations, including owner review, derived knowledge and session withdrawal. | Devices report and retrieve shared notes with source, version, timestamps and confirmation status. The owner controls confirmation, expiry and retraction. |
-
-Shared mode uses a narrower tool and permission profile than local mode. Both modes use explicit memory operations: Quipu does not silently record conversations or inject updates into an agent's active context. Agents retrieve changes on their next memory call.
-
-## A typical workflow
-
-1. Ask Claude Code to remember a decision: “API timestamps must be UTC, and this was agreed in the design review.”
-2. Close that session. Start Codex on the same shared memory, or in a new local session.
-3. Ask: “Which timezone is used in our API, and why?” Retrieve the record and its source, even if the question uses different wording.
-4. If the decision changes, record a correction. The next search sees the current version; provenance and earlier versions are retained.
-
-Use Quipu for long-running projects, research, engineering decisions, troubleshooting findings and handoffs between agents. Search results are evidence to examine, not a guarantee of correctness.
-
-## Get Quipu
-
-**[Download the public beta](https://github.com/ajadi/quipu3/releases/tag/v0.1.0-beta.1)**
-
-| Platform | Distribution |
-| --- | --- |
-| Windows x64 | [Setup](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/Quipu3-Solo-0.1.0-beta.1-windows-amd64-setup.exe) |
-| Windows x64 portable | [Portable ZIP](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/Quipu3-Solo-0.1.0-beta.1-windows-x64-portable.zip) |
-| Linux x86-64 | [tar.gz](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/Quipu3-Solo-0.1.0-beta.1-linux-amd64.tar.gz) |
-
-- Windows: run Setup, select local or shared mode, choose the data folder and connect Claude Code or Codex. Portable users can follow the included Windows manual and use the CLI.
-- Linux: extract the complete archive and follow the included installation manual to configure the store and your MCP client.
-- Verify your download against the [SHA-256 checksums](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/SHA256SUMS.txt). [English](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/INSTALL-WINDOWS-EN.md) and [Russian](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/INSTALL-WINDOWS-RU.md) Windows guides are available, as is the [Linux manual](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/INSTALL-LINUX.md).
+| Windows x64 | [Installer](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/Quipu3-Solo-0.1.0-beta.1-windows-amd64-setup.exe) (~212 MB) |
+| Windows x64 portable | [ZIP](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/Quipu3-Solo-0.1.0-beta.1-windows-x64-portable.zip) (~219 MB) |
+| Linux x86-64 | [tar.gz](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/Quipu3-Solo-0.1.0-beta.1-linux-amd64.tar.gz) (~225 MB) |
+| Source | [Corresponding source archive](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/Quipu3-Solo-0.1.0-beta.1-corresponding-source.tar.gz) · [Build instructions](BUILD-FROM-SOURCE.md) |
 
 ## Beta status
 
-This is a public evaluation release. The package reports CLI version `0.1.0-beta.1` and bundles GTE multilingual-base INT8 with ONNX Runtime. It is qualified for fresh installations only: use a new data directory. Existing E5 stores must not be upgraded in place until migration acceptance is complete. The interrupted shared-snapshot fix passed repeated tests on Windows and Linux. See the [release notes](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/RELEASE-NOTES.md) for measured performance and limitations. Keep a known-good backup.
+The current public evaluation release reports CLI version `0.1.0-beta.1` and bundles GTE multilingual-base INT8 with ONNX Runtime. It is qualified for fresh installations only. Existing E5 stores must not be upgraded in place until migration acceptance is complete. The interrupted shared-snapshot fix passed repeated tests on Windows and Linux. See the [release notes](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/RELEASE-NOTES.md) for measured performance and limitations. Keep a known-good backup.
 
-We welcome real use cases, feedback and reproducible bugs: [GitHub Issues](https://github.com/ajadi/quipu3/issues). Please include the CLI version, operating system, mode, steps, expected and observed result. Redact private memories and credentials.
+## Feedback and source
 
-## Source and license
+Trying Quipu with a real project? We'd love to hear which AI tools you use, what you want them to remember, and where recall breaks down.
 
-Quipu Core and the standalone Windows configurator are licensed under AGPL-3.0-only. The release provides the corresponding source, third-party notices and [build instructions](BUILD-FROM-SOURCE.md).
+- [Report a reproducible issue](https://github.com/ajadi/quipu3/issues) — include CLI version, OS, mode, steps and expected/observed results; redact memories and credentials.
+- [Follow development on X](https://x.com/QuipuMCP) — releases, demos and progress.
+
+Quipu Core and the standalone Windows configurator are licensed under AGPL-3.0-only. The release provides the corresponding source and third-party notices.
 
 Copyright (c) 2026 David Sandler.
