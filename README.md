@@ -69,6 +69,25 @@ Quipu gives agents persistent, structured memory they can read, write and review
 
 Shared mode lets the owner control confirmation, expiry and retraction. Both modes use explicit memory operations: Quipu does not silently record conversations or inject updates into an agent's active context. Search results are evidence to examine, not a guarantee of correctness.
 
+## Verified model compatibility
+
+Beyond our existing Claude Code and Codex integrations, we tested **10 additional models** against Quipu3 Solo `0.1.0-beta.1` on December 5, 2026. All ten retrieved shared memory, eight completed at least one verified write, and five passed all seven functional scenarios.
+
+| Model | Read | Verified write | Scenarios passed |
+| --- | :---: | :---: | :---: |
+| DeepSeek V4.1 Flash 1017 | ✓ | ✓ | 7/7 |
+| Amazon Ergo 1.0 | ✓ | ✓ | 7/7 |
+| GLM 5.3 Flash | ✓ | ✓ | 7/7 |
+| Gemini 4 Neon | ✓ | ✓ | 7/7 |
+| Grok 4.7 | ✓ | ✓ | 7/7 |
+| Kimi K3.1 Pro | ✓ | ✓ | 5/7 |
+| Qwen3.8 Flash | ✓ | ✓ | 3/7 |
+| NVIDIA Nemotron 3 Ultra (free) | ✓ | Not verified | 2/7 |
+| Mistral Large 4 | ✓ | ✓ | 2/7 |
+| MiniMax M3.1 Flash | ✓ | Not verified | 1/7 |
+
+The checks covered connection and retrieval, multi-fact writes, fresh-session recall, applying stored rules, correcting facts, unknown-answer handling, and cross-agent memory handoffs. Models used OpenRouter function calling through a bounded HTTPS MCP adapter, on a dedicated synthetic test store. A write counted only when Quipu returned an admission receipt. Models with partial results sometimes hit tool-call limits or supplied arguments that were not accepted; Mistral also completed multi-fact writing and recall in an interrupted earlier attempt. The scores above reflect completed runs, not best-of-run cherry-picking. These are functional compatibility checks, **not a model leaderboard, an official memory benchmark, or a guarantee of support for every model or provider**.
+
 ## Downloads and documentation
 
 | Platform | Download |
