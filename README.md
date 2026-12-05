@@ -16,13 +16,13 @@ Self-hosted, structured memory shared by your AI tools.</p>
 <a href="https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/Quipu3-Solo-0.1.0-beta.1-linux-amd64.tar.gz"><img alt="Download Linux archive" src="https://img.shields.io/badge/Linux-Download%20archive-333333?style=for-the-badge"></a>
 </p>
 
-<p align="center"><a href="https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/Quipu3-Solo-0.1.0-beta.1-windows-x64-portable.zip">Windows portable ZIP</a> · <a href="https://github.com/ajadi/quipu3/releases/tag/v0.1.0-beta.1">Release notes &amp; all downloads</a> · <a href="#quick-start">Quick start</a></p>
+<p align="center"><a href="https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/Quipu3-Solo-0.1.0-beta.1-windows-x64-portable.zip">Windows portable ZIP (no installer)</a> · <a href="https://github.com/ajadi/quipu3/releases/tag/v0.1.0-beta.1">Release notes &amp; all downloads</a> · <a href="#quick-start">Quick start</a></p>
 
 > **Public beta — fresh installations only.** Use a new data directory; do not upgrade an existing E5 store in place. [Read the release limitations](https://github.com/ajadi/quipu3/releases/tag/v0.1.0-beta.1).
 
 ## See what persistent memory looks like
 
-An example of the same project moving between two AI tools:
+Any AI agent that can use CLI tools, MCP, or the HTTP API can integrate with Quipu3. Claude Code and Codex are examples, not a requirement. Here is an illustrative handoff between two sessions:
 
 | Session 1 — Claude Code | Shared memory | Session 2 — Codex |
 | --- | --- | --- |
@@ -36,7 +36,7 @@ If the decision changes, record a correction. Future memory calls can retrieve t
 **Windows**
 1. [Download Setup](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/Quipu3-Solo-0.1.0-beta.1-windows-amd64-setup.exe).
 2. Choose local or shared mode and a new data folder.
-3. Connect Claude Code or Codex using the included instructions.
+3. Connect an MCP-capable agent using the included instructions, or integrate through the CLI or HTTP API. Claude Code and Codex are example clients.
 
 **Linux**
 1. [Download the tar.gz archive](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/Quipu3-Solo-0.1.0-beta.1-linux-amd64.tar.gz).
@@ -63,8 +63,8 @@ Quipu gives agents persistent, structured memory they can read, write and review
 | | Local mode | Shared mode |
 | --- | --- | --- |
 | Where memory lives | On your computer | On your own host |
-| Connection | MCP stdio | HTTPS MCP |
-| Clients | Claude Code and Codex on one computer | Enrolled devices with individually revocable access grants |
+| Connection | MCP stdio / CLI | HTTPS MCP / HTTP API |
+| Clients | Any compatible local MCP or CLI client | Enrolled devices with individually revocable access grants |
 | Capabilities | Full local memory operations, owner review, derived knowledge and session withdrawal | Narrower shared profile for reporting and retrieving notes, sources, versions, timestamps and confirmation status |
 
 Shared mode lets the owner control confirmation, expiry and retraction. Both modes use explicit memory operations: Quipu does not silently record conversations or inject updates into an agent's active context. Search results are evidence to examine, not a guarantee of correctness.
