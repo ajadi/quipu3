@@ -1,42 +1,77 @@
 # Build Quipu3 Solo from the release source
 
-The GTE edition of 0.1.0-beta.1 corresponds to commit `dceefd4aea10ef671b198a8409ddce1860be8cbb` (tree `15b557d0fdf9fa8012087594b6ef18dbb7e3b2c9`). Download the corresponding-source archive and checksums from the release. The prior E5 source archives refer to the initial binaries, not this edition.
+Download the [0.1.0-beta.22 Corresponding Source](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.22/Quipu3-Solo-0.1.0-beta.22-corresponding-source.tar.gz)
+and its [SHA256SUMS.txt](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.22/SHA256SUMS.txt). The Windows and Linux binaries identify source commit
+~~~text
+a82f76d9aee537fd932554d3679cedcf6dca3409
+~~~
 
-The archive includes exact build inputs, source modules and vendored SQLite, native Windows integrity-worker recipe, installer, icon artwork and deterministic icon generator, manuals and licenses. All 965 source-input hashes in the Windows build receipt match. Private history, credentials, databases and internal test fixtures are not included. The source distribution has not been independently rebuilt as a clean local checkout; locally generated metadata will identify its local Git commit, not the official original.
+The source tree is dbef6e7d0944eb7e285ccd38753ef57066a3d23d. The public tag identifies the storefront for the
+[same release](https://github.com/ajadi/quipu3/releases/tag/v0.1.0-beta.22). The source archive carries its Git archive commit
+stamp and contains the build inputs, migrations, installer, worker recipes,
+manuals and notices. The build manifests identify each packaged artifact.
+[Build instructions for the first public beta](https://github.com/ajadi/quipu3/releases/tag/v0.1.0-beta.1)
 
-## Dependencies
+## Prerequisites
 
-Use Go 1.27.1, a native C compiler (Windows x64 GCC or Linux GCC), Git and, for Setup, a properly licensed Inno Setup compiler. Download modules with `go mod download` both at the root and in `server`; Go verifies pinned `go.sum`. Obtain ONNX Runtime 1.20.1 from the official upstream release or the pinned NuGet package identified in the package recipe. The GTE model is Apache-2.0. Its [upstream revision](https://huggingface.co/Alibaba-NLP/gte-multilingual-base/tree/6dde5e2ebcac02a5459a3cf310346901fa1dc8ff) supplies the original model/tokenizer. The exact quantized `gte-int8.onnx` is provided on this release (306658426 bytes, SHA-256 `b57b3ecba9e481630776bcf00e93ef05c4df4c9967f2e2cced9f1c37d357847b`). The tokenizer is pinned in `internal/embed/artifacts/manifest.json`. Use the included fetch scripts; do not substitute model files or arbitrarily change vectors. See NOTICE.md and LICENSES.
+- Go 1.27.1, Git, and a native x64 C compiler. Windows Setup requires the x64
+  Inno Setup 7.1.1 compiler. Linux packages target x86-64 with glibc 2.34 or newer
+  and the GNU C++ runtime.
+- Verify Go dependencies against go.sum at the source root and in server. The
+  build includes vendored SQLite and Windows named-pipe support.
+- Fetch the pinned model, tokenizer and ONNX Runtime 1.20.1 using the included
+  platform-specific fetch script. The exact GTE INT8 model also remains available
+  as [the original public model asset](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/gte-int8.onnx).
+  Use the official runtime archive or Microsoft.ML.OnnxRuntime 1.20.1 NuGet
+  package accepted by the build recipe. Keep the pins and third-party notices.
 
-## Windows
+## Windows x64
 
-Extract the source archive. Initialize a new local Git repository from the source tree (no remote required), with `.local/` excluded. Example:
+Extract the source archive. Place the official Go 1.27.1 Windows distribution
+in .local/toolchains/go and the verified w64devkit distribution in
+.local/toolchains/w64devkit. Put those bin directories first on PATH for
+this shell and direct GOPATH to the checkout's .local/gopath. The Windows
+integrity-worker recipe uses these checkout-relative directories. From the
+source root, initialize a clean local Git checkout.
+The locally rebuilt executable will report the commit of that checkout.
 
-```powershell
+~~~powershell
 git init -b rebuild
-git config core.autocrlf false
+git config --local core.autocrlf false
 Add-Content -LiteralPath '.git/info/exclude' -Value '.local/'
 git add .
-git -c user.name='Local source rebuild' -c user.email='local@example.invalid' commit -m 'Released source snapshot'
+git -c user.name='Local source rebuild' -c user.email='local@example.invalid' commit -m 'Release source snapshot'
 go mod download
 go -C server mod download
 .\scripts\fetch-embed-artifacts.ps1 -Platform windows/amd64
-```
+.\scripts\build-colleague-windows.ps1 -Version '0.1.0-beta.22' -FileVersion '0.1.0.22' -Out $out -Iscc $iscc -OrtArchive $ort
+~~~
 
-Use a clean checkout, an absolute new output directory outside it, the exact compiler and runtime archive paths, and run:
+Set the last three variables to absolute paths for an unused output directory
+outside the checkout, the compiler and the verified runtime archive.
+The [Windows manual](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.22/INSTALL-WINDOWS.md) covers the Setup and portable
+layouts. The included qualify-colleague-windows.py exercises both using a
+disposable user-private fixture and loopback connections.
 
-```powershell
-.\scripts\build-colleague-windows.ps1 -Version '0.1.0-beta.1' -FileVersion '0.1.0.20' -Out $out -Iscc $iscc -OrtArchive $ort
-```
+## Linux x86-64
 
-Do not pass `-DraftDocs`. Inspect the output build manifest, inventory and SHA-256. The current portable ZIP is the native base package, not the older standalone configurator. The earlier configurator corresponding-source ZIP is retained for historical reference only.
+Verify the released source archive and extract it. From its root, download the
+pinned Go modules and fetch the native model artifacts. Set SOURCE_ARCHIVE to
+the original verified archive, ORT to the official runtime input, and OUT to a
+new output path.
 
-## Linux
+~~~sh
+go mod download
+go -C server mod download
+bash scripts/fetch-embed-artifacts.sh
+bash scripts/package-solo-linux.sh --version 0.1.0-beta.22 --source "$SOURCE_ARCHIVE" --ort-archive "$ORT" --semantic-root "$PWD" --out "$OUT"
+~~~
 
-In a fresh Git checkout initialized from the archive as above, fetch the pinned Linux embedding artifacts using `scripts/fetch-embed-artifacts.sh`, download the Go modules and set `$ORT` to the verified ONNX Runtime archive. Make a local source archive using `git archive` with `--prefix=quipu-solo-src/`, then run the included release packaging script:
+Follow the [Linux manual](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.22/INSTALL-LINUX.md) for startup and setup. Keep
+the extracted program, worker, native libraries, model and notices together.
 
-```bash
-bash scripts/package-solo-linux.sh --version 0.1.0-beta.1 --source "$SOURCE_ARCHIVE" --ort-archive "$ORT" --semantic-root "$PWD" --out "$OUT"
-```
+## Source for modified network deployments
 
-Use an unused output directory. Do not pass `--draft-docs`. The official Linux build manifest records the original full build input archive, which is not the sanitized corresponding-source distribution. The latter contains the buildable source tree, not private development history. Follow the included OS-specific installation manual and release limitations.
+AGPL section 13 requires operators of modified versions that interact with users
+over a network to offer those users the matching Corresponding Source. Link the
+running version's source prominently in the integration or access instructions.
