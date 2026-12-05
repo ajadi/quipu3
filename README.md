@@ -101,6 +101,10 @@ The checks covered connection and retrieval, multi-fact writes, fresh-session re
 
 The current public evaluation release reports CLI version `0.1.0-beta.1` and bundles GTE multilingual-base INT8 with ONNX Runtime. It is qualified for fresh installations only. Existing E5 stores must not be upgraded in place until migration acceptance is complete. The interrupted shared-snapshot fix passed repeated tests on Windows and Linux. See the [release notes](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/RELEASE-NOTES.md) for measured performance and limitations. Keep a known-good backup.
 
+## Project history
+
+Quipu development began on June 29, 2026, the date of the earliest recorded commit of the original Quipu project (v0.3.0). The original series concluded with v0.3.9 in September 2026, and development continued as Quipu3.
+
 ## Feedback and source
 
 Trying Quipu with a real project? We'd love to hear which AI tools you use, what you want them to remember, and where recall breaks down.
