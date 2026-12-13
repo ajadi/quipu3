@@ -85,8 +85,11 @@ func (s Selector) Validate() error {
 }
 
 func (r Request) Validate() error {
-	if r.Operation != Operation || !identifier.MatchString(r.QueryID) || !utf8.ValidString(r.Text) || len(r.Text) > 4096 || strings.TrimSpace(r.Text) == "" || strings.ContainsRune(r.Text, 0) {
+	if r.Operation != Operation || !identifier.MatchString(r.QueryID) || !utf8.ValidString(r.Text) || len(r.Text) > 4096 || strings.ContainsRune(r.Text, 0) {
 		return domain.Invalid("invalid versioned Memory query")
+	}
+	if strings.TrimSpace(r.Text) == "" {
+		return domain.Invalid("Memory query text must not be empty or whitespace")
 	}
 	if err := r.Selector.Validate(); err != nil {
 		return err

@@ -6,20 +6,20 @@
 Self-hosted, structured memory shared by your AI tools.</p>
 
 <p align="center">
-<a href="https://github.com/ajadi/quipu3/releases/tag/v0.1.0-beta.22"><img alt="Public beta 0.1.0-beta.22" src="https://img.shields.io/badge/public%20beta-0.1.0--beta.22-blue"></a>
+<a href="https://github.com/ajadi/quipu3/releases/tag/v0.1.0-beta.22.2"><img alt="Public beta 0.1.0-beta.22.2" src="https://img.shields.io/badge/public%20beta-0.1.0--beta.22.2-blue"></a>
 <a href="LICENSE"><img alt="AGPL-3.0-only" src="https://img.shields.io/badge/license-AGPL--3.0--only-blue"></a>
 <a href="https://x.com/QuipuMCP"><img alt="Follow Quipu on X" src="https://img.shields.io/badge/follow-%40QuipuMCP-black"></a>
 </p>
 
 <p align="center">
-<a href="https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.22/Quipu3-Solo-0.1.0-beta.22-windows-amd64-setup.exe"><img alt="Download Windows Installer" src="https://img.shields.io/badge/Windows-Download%20installer-0078D4?style=for-the-badge"></a>
-<a href="https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.22/Quipu3-Solo-0.1.0-beta.22-windows-x64-portable.zip"><img alt="Download Windows portable ZIP" src="https://img.shields.io/badge/Windows-Portable%20ZIP-0078D4?style=for-the-badge"></a>
-<a href="https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.22/Quipu3-Solo-0.1.0-beta.22-linux-amd64.tar.gz"><img alt="Download Linux archive" src="https://img.shields.io/badge/Linux-Download%20archive-333333?style=for-the-badge"></a>
+<a href="https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.22.2/Quipu3-Solo-0.1.0-beta.22.2-windows-amd64-setup.exe"><img alt="Download Windows Installer" src="https://img.shields.io/badge/Windows-Download%20installer-0078D4?style=for-the-badge"></a>
+<a href="https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.22.2/Quipu3-Solo-0.1.0-beta.22.2-windows-x64-portable.zip"><img alt="Download Windows portable ZIP" src="https://img.shields.io/badge/Windows-Portable%20ZIP-0078D4?style=for-the-badge"></a>
+<a href="https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.22.2/Quipu3-Solo-0.1.0-beta.22.2-linux-amd64.tar.gz"><img alt="Download Linux archive" src="https://img.shields.io/badge/Linux-Download%20archive-333333?style=for-the-badge"></a>
 </p>
 
-<p align="center"><a href="https://github.com/ajadi/quipu3/releases/tag/v0.1.0-beta.22">Release notes</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="https://github.com/ajadi/quipu3/issues">Issues</a> · <a href="https://github.com/ajadi/quipu3/releases">Releases</a> · <a href="#quick-start">Quick start</a></p>
+<p align="center"><a href="https://github.com/ajadi/quipu3/releases/tag/v0.1.0-beta.22.2">Release notes</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="https://github.com/ajadi/quipu3/issues">Issues</a> · <a href="https://github.com/ajadi/quipu3/releases">Releases</a> · <a href="#quick-start">Quick start</a></p>
 
-> **Public beta — fresh installations only.** Use a new data directory; do not upgrade an existing E5 store in place. [Read the release limitations](https://github.com/ajadi/quipu3/releases/tag/v0.1.0-beta.22).
+> **Public beta — fresh installations only.** Use a new data directory; do not upgrade an existing E5 store in place. [Read the release limitations](https://github.com/ajadi/quipu3/releases/tag/v0.1.0-beta.22.2).
 
 ## See what persistent memory looks like
 
@@ -35,16 +35,16 @@ If the decision changes, record a correction. Future memory calls can retrieve t
 ## Quick start
 
 **Windows**
-1. [Download Setup](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.22/Quipu3-Solo-0.1.0-beta.22-windows-amd64-setup.exe).
+1. [Download Setup](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.22.2/Quipu3-Solo-0.1.0-beta.22.2-windows-amd64-setup.exe).
 2. Choose local or shared mode and a new data folder.
 3. Connect an MCP-capable agent using the included instructions, or integrate through the CLI or HTTP API. Claude Code and Codex are example clients.
 
 **Linux**
-1. [Download the tar.gz archive](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.22/Quipu3-Solo-0.1.0-beta.22-linux-amd64.tar.gz).
+1. [Download the tar.gz archive](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.22.2/Quipu3-Solo-0.1.0-beta.22.2-linux-amd64.tar.gz).
 2. Extract the complete archive.
-3. Follow the [Linux installation manual](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.22/INSTALL-LINUX.md) to configure the store and connect your MCP client.
+3. Follow the [Linux installation manual](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.22.2/INSTALL-LINUX.md) to configure the store and connect your MCP client.
 
-[Windows guide](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.22/INSTALL-WINDOWS.md) · [SHA-256 checksums](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.22/SHA256SUMS.txt)
+[Windows guide](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.22.2/INSTALL-WINDOWS.md) · [SHA-256 checksums](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.22.2/SHA256SUMS.txt)
 
 ## Why Quipu?
 
@@ -93,14 +93,15 @@ The checks covered connection and retrieval, multi-fact writes, fresh-session re
 
 | Version | Status | Release | Source |
 | --- | --- | --- | --- |
+| 0.1.0-beta.22.2 | Public beta hotfix, fresh installations | [Downloads and release notes](https://github.com/ajadi/quipu3/releases/tag/v0.1.0-beta.22.2) | [Corresponding Source](https://github.com/ajadi/quipu3/tree/v0.1.0-beta.22.2-source) |
 | 0.1.0-beta.22 | Public beta, fresh installations | [Downloads and release notes](https://github.com/ajadi/quipu3/releases/tag/v0.1.0-beta.22) | [Corresponding Source](https://github.com/ajadi/quipu3/tree/v0.1.0-beta.22-source) |
 | 0.1.0-beta.1 | First public beta, retained | [Downloads and release notes](https://github.com/ajadi/quipu3/releases/tag/v0.1.0-beta.1) | [Corresponding Source](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.1/Quipu3-Solo-0.1.0-beta.1-corresponding-source.tar.gz) |
 
-[Windows Setup](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.22/Quipu3-Solo-0.1.0-beta.22-windows-amd64-setup.exe) · [Windows portable ZIP](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.22/Quipu3-Solo-0.1.0-beta.22-windows-x64-portable.zip) · [Linux tar.gz](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.22/Quipu3-Solo-0.1.0-beta.22-linux-amd64.tar.gz) · [Build instructions](BUILD-FROM-SOURCE.md)
+[Windows Setup](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.22.2/Quipu3-Solo-0.1.0-beta.22.2-windows-amd64-setup.exe) · [Windows portable ZIP](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.22.2/Quipu3-Solo-0.1.0-beta.22.2-windows-x64-portable.zip) · [Linux tar.gz](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.22.2/Quipu3-Solo-0.1.0-beta.22.2-linux-amd64.tar.gz) · [Build instructions](BUILD-FROM-SOURCE.md)
 
 ## Beta status
 
-Quipu3 Solo 0.1.0-beta.22 bundles the GTE multilingual-base INT8 model and ONNX Runtime. Use a fresh data directory and keep a known-good backup. The beta adds shared search diagnostics, clearer write and correction receipts, and an opt-in Knowledge audit for evaluation stores. See the [release notes](https://github.com/ajadi/quipu3/releases/tag/v0.1.0-beta.22) for test coverage, audit limits and installation requirements.
+Quipu3 Solo 0.1.0-beta.22.2 bundles the GTE multilingual-base INT8 model and ONNX Runtime. Use a fresh data directory and keep a known-good backup. This hotfix explains blank shared searches and rejects obsolete note writes that shared search cannot find. See the [release notes](https://github.com/ajadi/quipu3/releases/tag/v0.1.0-beta.22.2) for test coverage, audit limits and installation requirements.
 
 ## Project history
 

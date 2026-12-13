@@ -2,6 +2,11 @@
 
 Public release history for Quipu3 Solo.
 
+## [0.1.0-beta.22.2](https://github.com/ajadi/quipu3/releases/tag/v0.1.0-beta.22.2) - 2026-12-13
+
+- An empty or whitespace-only query now explains what to fix; it still returns the same invalid-argument code.
+- Includes the .22.1 hotfix: the shared notes endpoint rejects new legacy notes it could not make searchable and tells the caller which format to use. Existing and earlier records are not migrated or deleted.
+
 ## [0.1.0-beta.22](https://github.com/ajadi/quipu3/releases/tag/v0.1.0-beta.22)
 
 - Shared notes search reports semantic availability and fallback. Detached Linux host startup supports ordinary loopback HTTPS connections.

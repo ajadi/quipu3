@@ -15,6 +15,9 @@ import (
 // AdmitReportedIntake opts the separate server into Evidence-only note handling.
 // The base Core and Solo session intake retain their enrolled consumers.
 func (s *Store) AdmitReportedIntake(ctx context.Context, token string, p intake.Parsed, now time.Time, admission scopepolicy.Admission) (intake.Receipt, error) {
+	if p.Envelope.EventType == "client.note/1" {
+		return intake.Receipt{}, domain.Invalid("client.note/1 is not searchable in reported notes; use client.note/2 with payload.statement_kind")
+	}
 	return s.admitClientIntake(ctx, token, p, now, admission, true)
 }
 
