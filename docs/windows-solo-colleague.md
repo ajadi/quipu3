@@ -4,15 +4,15 @@ Use **This computer only** to give your local agent sessions access to one Solo 
 
 ## Install with Setup
 
-1. Sign in as the Windows user who will run Quipu. Run `Quipu3-Solo-0.1.0-beta.22-windows-amd64-setup.exe`. For **This computer only**, select **Connect Claude Code**, **Connect Codex**, both, or neither. Each selected client gets a user-wide `quipu3` server and Solo instructions for this installation. Local mode uses stdio and needs no listening port or device credential.
-2. Select **Configure** to choose separate program and data folders, such as `Quipu3Solo` and `Quipu3Data`. On a fresh installation choose new or empty local folders outside each other. Keep using this data folder with this program. Version 0.1.0-beta.22 is qualified for a new program folder and a new data folder. See [Earlier installations](#earlier-installations) for the scope.
+1. Sign in as the Windows user who will run Quipu. Run `Quipu3-Solo-0.9.0-windows-amd64-setup.exe`. For **This computer only**, select **Connect Claude Code**, **Connect Codex**, both, or neither. Each selected client gets a user-wide `quipu3` server and Solo instructions for this installation. Local mode uses stdio and needs no listening port or device credential.
+2. Select **Configure** to choose separate program and data folders, such as `Quipu3Solo` and `Quipu3Data`. On a fresh installation choose new or empty local folders outside each other. Keep using this data folder with this program. Version 0.9.0 is qualified for a new program folder and a new data folder. See [Earlier installations](#earlier-installations) for the scope.
 3. In shared mode, enter the numeric address to listen on, the concrete IP address your other devices will use, and the TCP port (default 8765). For a host-only test, use `127.0.0.1` for both addresses. Binding to `0.0.0.0` listens on all IPv4 interfaces and requires a separate reachable device IP. The host and devices need an existing permitted network route. Select **Start sharing when I sign in** for automatic startup in your session. Sharing requires the host to be awake and running.
 4. Review the settings. **Change** returns to Configure. Select **Install**. Finish shows the database check and a separate result for each app. In shared mode, select **Enroll or connect a device** and follow the device steps below.
 5. To connect an app later, open **Start > Quipu3 Solo > Settings**. In local mode select the app and **Apply**, or use its **Connect** button on Finish. Leaving a box unchecked skips that app for this run. An earlier connection stays registered.
 
 ## Earlier installations
 
-This beta is qualified for fresh installations. Use a new, empty data folder. Keep a known-good backup of your existing installation. An in-place upgrade, a store with vectors from a different model, or a move to another owner or machine requires separate qualification.
+This release is qualified for fresh installations only. Use a new, empty data folder. Keep a known-good backup of your existing installation. An in-place upgrade, a store with vectors from a different model, or a move to another owner or machine requires separate qualification.
 
 The first public GTE beta and its instructions remain available on [Releases](https://github.com/ajadi/quipu3/releases/tag/v0.1.0-beta.1).
 
@@ -106,13 +106,13 @@ In local mode a `quipu_write` may carry a `command_id` (a new lowercase UUID per
 
 The shared host states the same facts to a connecting app: its `/v1/capabilities` answer reports `capture` with `profile` `explicit`, and `context_freshness` with `refresh` `client_call`, `continuous` `false` and `delivered_text_recall` `false`. The instructions that Setup and `agent-setup` install say the same.
 
-### Version 0.1.0-beta.22
+### Version 0.9.0
 
 Use the CLI, MCP or the documented HTTP API from any compatible agent. Use the installed client guidance to select the tools for the configured mode. For reported rules and corrections, search shared notes on demand and verify the source and version before acting.
 
 Shared notes search reports whether the semantic model is ready and whether the current result used semantic matching. An unavailable or incomplete meaning search can still return exact ID and word matches. Check the diagnostics before interpreting an empty result.
 
-Release notes and SHA-256 checksums are on the [release page](https://github.com/ajadi/quipu3/releases/tag/v0.1.0-beta.22). The [matching Corresponding Source](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.22/Quipu3-Solo-0.1.0-beta.22-corresponding-source.tar.gz) is available under AGPL-3.0-only. Operators of a modified network deployment must provide its users with the matching Corresponding Source under AGPL section 13.
+Release notes and SHA-256 checksums are on the [release page](https://github.com/ajadi/quipu3/releases/tag/v0.9.0). The [matching Corresponding Source](https://github.com/ajadi/quipu3/releases/download/v0.9.0/Quipu3-Solo-0.9.0-corresponding-source.tar.gz) is available under AGPL-3.0-only. Operators of a modified network deployment must provide its users with the matching Corresponding Source under AGPL section 13.
 
 ### MCP extensions (0.0.1.19)
 
@@ -256,7 +256,7 @@ In local mode the owner can also keep a history of when a reported fact held (`q
 
 In **This computer only** mode, `quipu_operations` offers `integrity.start`, `integrity.step` and `integrity.report`. Steps run the bundled integrity worker under a memory limit. Memory and search are not affected by the check.
 
-The check is not available for a data folder in which a device was ever enrolled for sharing, even after that device was revoked and the folder was switched back to local mode. Quipu keeps the device grant records, and the check refuses them with `not_available: populated source family has no complete content proof`. Beta status: this limit comes from the source code; the refusal after an enrollment has not yet been observed on a packaged build.
+The check is not available for a data folder in which a device was ever enrolled for sharing, even after that device was revoked and the folder was switched back to local mode. Quipu keeps the device grant records, and the check refuses them with `not_available: populated source family has no complete content proof`. Qualification status: this limit comes from the source code; the refusal after an enrollment has not yet been observed on a packaged build.
 
 ## Experimental Knowledge audit
 
@@ -266,7 +266,7 @@ The local owner can list and prune retained audit entries. There is no automatic
 
 ## Records, settings and backups
 
-Both modes use the same project and SQLite database. Local working-memory entries and remotely reported notes retain their original record types. Enrolled clients can read project records and exchange reported notes. After a return to local mode, a reported note does not appear as a local working-memory entry. Returning to shared mode exposes the original reported note to authorized clients without rewriting it. Beta status: this visibility across a mode switch was seen in qualification logs but is not yet covered by an automated check.
+Both modes use the same project and SQLite database. Local working-memory entries and remotely reported notes retain their original record types. Enrolled clients can read project records and exchange reported notes. After a return to local mode, a reported note does not appear as a local working-memory entry. Returning to shared mode exposes the original reported note to authorized clients without rewriting it. Qualification status: this visibility across a mode switch was seen in qualification logs but is not yet covered by an automated check.
 
 Settings keeps previous configuration in the chosen data folder under `settings-history`. A configuration snapshot is insufficient to restore memory.
 
@@ -299,7 +299,7 @@ If a snapshot or restore is interrupted (the window is closed, the computer lose
 - Hidden staging folders (`.quipu-snapshot-…`, `.quipu-verify-…`) that an interrupted command leaves beside its destination or in Quipu's private folders are removed by the next snapshot, verify or restore that runs there; a copy made by the shared host that was never moved out is removed by the host's next snapshot after an hour.
 - **restore** leaves a new data folder that Settings and `solo-serve` do not accept (it has no installation marker). Run the same restore command into the same folder again: Quipu clears and redoes it only when it holds nothing but what an interrupted restore created. A folder with any other file, or a restore that finished, is refused and left alone; use another folder name in that case.
 
-Beta status: create while a client is connected, with nothing running and with the shared host running and a device enrolled, verify of intact and damaged copies, restore into a new folder under a fresh profile of the same Windows user followed by search in the restored folder, and the interruptions above (the command ended with TerminateProcess at many points of create and restore, the serving process and the shared host ended under a running create, and the snapshot operation of a connected client interrupted and repeated) are covered by automated checks of the program built from this source on Windows. Restore on another computer or for another Windows user has not been qualified.
+Qualification status: create while a client is connected, with nothing running and with the shared host running and a device enrolled, verify of intact and damaged copies, restore into a new folder under a fresh profile of the same Windows user followed by search in the restored folder, and the interruptions above (the command ended with TerminateProcess at many points of create and restore, the serving process and the shared host ended under a running create, and the snapshot operation of a connected client interrupted and repeated) are covered by automated checks of the program built from this source on Windows. Restore on another computer or for another Windows user has not been qualified.
 
 ### Cold copy of the data folder
 

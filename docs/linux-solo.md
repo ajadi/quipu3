@@ -1,27 +1,27 @@
 # Quipu3 Solo for Linux x86-64
 
-Public beta 0.1.0-beta.22 supports a new program folder and a new data directory. Keep existing stores on their current release. You do not need root, Go or a compiler.
+Solo 0.9.0 supports a new program folder and a new data directory. Keep existing stores on their current release. You do not need root, Go or a compiler.
 
 ## Requirements
 
 - x86-64 Linux with glibc 2.34 or newer (for example Ubuntu 22.04, Debian 12, RHEL 9 or newer)
   and the GNU C++ runtime (`libstdc++.so.6`), which almost every desktop or server installation
-  has. This build was checked only on Ubuntu 26.04 under WSL2.
+  has. See the release notes for the platforms exercised.
 - Allow at least 400 MB for the program and search model, plus separate space for data and backups.
 - A local Linux file system for both the program and the data, not a network share or a
   Windows-mounted directory.
 
 ## Install
 
-1. Download `Quipu3-Solo-0.1.0-beta.22-linux-amd64.tar.gz` and compare its SHA-256 with the release's
+1. Download `Quipu3-Solo-0.9.0-linux-amd64.tar.gz` and compare its SHA-256 with the release's
    `SHA256SUMS.txt`.
 2. Extract it as your normal user into a folder that only you can change:
 
 ```sh
 uname -m                              # must print x86_64
-sha256sum Quipu3-Solo-0.1.0-beta.22-linux-amd64.tar.gz
+sha256sum Quipu3-Solo-0.9.0-linux-amd64.tar.gz
 mkdir -p "$HOME/.local/opt"
-tar -xzf Quipu3-Solo-0.1.0-beta.22-linux-amd64.tar.gz -C "$HOME/.local/opt"
+tar -xzf Quipu3-Solo-0.9.0-linux-amd64.tar.gz -C "$HOME/.local/opt"
 Q="$HOME/.local/opt/Quipu3-Solo-linux-amd64/quipu3"
 "$Q" --version
 "$Q" --source-commit                  # the source commit this build was made from
@@ -163,7 +163,7 @@ that device was revoked and the directory was switched back to local mode. Quipu
 grant records, and the check refuses them with
 `not_available: populated source family has no complete content proof`.
 
-Beta status: both statements above come from the source code. The helper, the full integrity round
+Qualification status: both statements above come from the source code. The helper, the full integrity round
 trip on this archive and the refusal after an enrollment have not yet been observed on a packaged
 build.
 
@@ -235,13 +235,13 @@ The shared host states the same facts to a connecting app: its `/v1/capabilities
 `continuous` `false` and `delivered_text_recall` `false`. The text that `solo-instructions`
 prints says the same.
 
-### Version 0.1.0-beta.22
+### Version 0.9.0
 
 Use the CLI, MCP or the documented HTTP API from any compatible agent. Use the installed client guidance to select the tools for the configured mode. For reported rules and corrections, search shared notes on demand and verify the source and version before acting.
 
 Shared notes search reports whether the semantic model is ready and whether the current result used semantic matching. An unavailable or incomplete meaning search can still return exact ID and word matches. Check the diagnostics before interpreting an empty result.
 
-Release notes and SHA-256 checksums are on the [release page](https://github.com/ajadi/quipu3/releases/tag/v0.1.0-beta.22). The [matching Corresponding Source](https://github.com/ajadi/quipu3/releases/download/v0.1.0-beta.22/Quipu3-Solo-0.1.0-beta.22-corresponding-source.tar.gz) is available under AGPL-3.0-only. Operators of a modified network deployment must provide its users with the matching Corresponding Source under AGPL section 13.
+Release notes and SHA-256 checksums are on the [release page](https://github.com/ajadi/quipu3/releases/tag/v0.9.0). The [matching Corresponding Source](https://github.com/ajadi/quipu3/releases/download/v0.9.0/Quipu3-Solo-0.9.0-corresponding-source.tar.gz) is available under AGPL-3.0-only. Operators of a modified network deployment must provide its users with the matching Corresponding Source under AGPL section 13.
 
 ### MCP extensions (0.0.1.19)
 
@@ -596,7 +596,7 @@ marker): run the same restore into the same directory again. Quipu clears and re
 it holds nothing but what an interrupted restore created; a directory with any other file, or a
 finished restore, is refused and left alone.
 
-Beta status: create (with a client connected, with nothing running and with the shared host
+Qualification status: create (with a client connected, with nothing running and with the shared host
 running and a device enrolled), verify of intact and damaged copies, restore into a new directory
 under a fresh profile, and the interruptions above (the command killed with SIGKILL at many points
 of create and restore, the serving process and the shared host killed under a running create, and
@@ -607,7 +607,7 @@ for upgrades.
 
 ## Earlier installations
 
-This beta is qualified for fresh installations. Use a new, empty data folder. Keep a known-good backup of your existing installation. An in-place upgrade, a store with vectors from a different model, or a move to another owner or machine requires separate qualification.
+This release is qualified for fresh installations only. Use a new, empty data folder. Keep a known-good backup of your existing installation. An in-place upgrade, a store with vectors from a different model, or a move to another owner or machine requires separate qualification.
 
 The first public GTE beta and its instructions remain available on [Releases](https://github.com/ajadi/quipu3/releases/tag/v0.1.0-beta.1).
 
@@ -616,4 +616,4 @@ The first public GTE beta and its instructions remain available on [Releases](ht
 Stop the host, remove the MCP entries you added manually, then delete the program folder. Keep
 `$DATA` unless you intend to discard your data.
 
-See the [release notes](https://github.com/ajadi/quipu3/releases/tag/v0.1.0-beta.22) for the platforms and workflows exercised.
+See the [release notes](https://github.com/ajadi/quipu3/releases/tag/v0.9.0) for the platforms and workflows exercised.

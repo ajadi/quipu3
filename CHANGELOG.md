@@ -2,6 +2,13 @@
 
 Public release history for Quipu3 Solo.
 
+## [0.9.0](https://github.com/ajadi/quipu3/releases/tag/v0.9.0) - 2026-12-30
+
+- Quipu3 Solo is now distributed as a regular pre-1.0 release, with new versioned Windows Setup, Windows portable and Linux packages.
+- Carries forward the Solo functionality and fixes from 0.1.0-beta.22.2. No new Core features are included.
+- For fresh installations only. In-place upgrades and existing-store migration are not qualified.
+
+
 ## [0.1.0-beta.22.2](https://github.com/ajadi/quipu3/releases/tag/v0.1.0-beta.22.2) - 2026-12-13
 
 - An empty or whitespace-only query now explains what to fix; it still returns the same invalid-argument code.
